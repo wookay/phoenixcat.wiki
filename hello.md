@@ -74,8 +74,10 @@ import Requests: URI, text, statuscode
 using Base.Test
 
 resp1 = Requests.get(URI("http://localhost:5000/"))
-token = match(r"value=\"(.*)\"", text(resp1))[1]
-@test !isempty(token)
+cookies = resp1.cookies
+key = first(keys(resp1.cookies))
+cookie = cookies[key]
+@test cookie.name == key
 
 #Dict("_hello_phoenix_key"=>Cookie(_hello_phoenix_key, SFMyNTY.g3QAAAABbQAAAAtfY3NyZl90b2tlbm0AAAAYRXRhdHFJQW9uaDhkRFEvNTFodk5iQT09.rXEYQs9WKy8OISnrGksTUCN8dD8xlPKNFLqbVt5SsDY, 2 attributes))
 #Dict("HttpOnly"=>"","path"=>"/")
