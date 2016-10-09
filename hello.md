@@ -57,6 +57,21 @@ end
 
 ```sh
 hello_phoenix $ iex -S mix phoenix.server
+
+
+Request to pry #PID<0.352.0> at web/controllers/page_controller.ex:6
+      def index(conn, _params) do
+    IEx.pry
+        render conn, "index.html"
+      end
+
+Allow? [Yn] Y
+
+pry(1)> conn
+%Plug.Conn{adapter: {Plug.Adapters.Cowboy.Conn, :...}, assigns: %{},
+...
+
+pry(2)> respawn()
 ```
 
 ```
