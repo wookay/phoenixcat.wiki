@@ -26,6 +26,8 @@ config :hello_phoenix, HelloPhoenix.Endpoint,
 </form>
 ```
 
+* web/templates/page/create.html.eex
+
 * web/controllers/page_controller.ex
 ```elixir
 defmodule HelloPhoenix.PageController do
@@ -41,6 +43,16 @@ IEx.pry
     render conn, "create.html"
   end
 end
+```
+
+* web/router.ex
+```elixir
+  scope "/", HelloPhoenix do
+    pipe_through :browser # Use the default browser stack
+
+    post "/post", PageController, :create ###
+    get "/", PageController, :index
+  end
 ```
 
 ```sh
