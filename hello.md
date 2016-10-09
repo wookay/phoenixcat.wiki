@@ -49,3 +49,20 @@ Interactive Elixir (1.3.2) - press Ctrl+C to exit (type h() ENTER for help)
 iex(1)> Enum.at([1,2,3], 2)
 3
 ```
+
+
+```julia
+import Requests: URI, text, statuscode
+using Base.Test
+
+resp1 = Requests.get(URI("http://localhost:5000/"))
+token = match(r"value=\"(.*)\"", text(resp1))[1]
+
+@test 403 == Requests.post(URI("http://localhost:5000/post"), cookies=resp1.cookies, data=Dict("_csrf_token"=>"")) |> statuscode
+
+resp2 = Requests.post(URI("http://localhost:5000/post"), cookies=resp1.cookies, data=Dict("_csrf_token"=>token))
+@test 200 == statuscode(resp2)
+
+resp2 = Requests.post(URI("http://localhost:5000/post"), cookies=resp1.cookies, data=Dict("_csrf_token"=>token))
+@test 200 == statuscode(resp2)
+```
