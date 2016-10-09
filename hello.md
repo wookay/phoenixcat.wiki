@@ -11,3 +11,41 @@ cd hello_phoenix
 $ mix ecto.create
 $ mix phoenix.server
 ```
+
+* web/templates/page/index.html.eex
+```
+<form action="<%= page_path(@conn, :create) %>" method="post">
+    <input type="text" name="_csrf_token" value="<%= get_csrf_token() %>">
+    <button type="submit" class="btn btn-primary">Save</button>
+</form>
+```
+
+* web/controllers/page_controller.ex
+```elixir
+defmodule HelloPhoenix.PageController do
+  require IEx
+  use HelloPhoenix.Web, :controller
+
+  def index(conn, _params) do
+IEx.pry
+    render conn, "index.html"
+  end
+
+  def create(conn, _params) do
+    render conn, "create.html"
+  end
+end
+```
+
+```sh
+hello_phoenix $ iex -S mix phoenix.server
+```
+
+```
+λ ~ iex
+Erlang/OTP 19 [erts-8.0.2] [source] [64-bit] [smp:4:4] [async-threads:10] [hipe] [kernel-poll:false] [dtrace]
+
+Interactive Elixir (1.3.2) - press Ctrl+C to exit (type h() ENTER for help)
+iex(1)> Enum.at([1,2,3], 2)
+3
+```
