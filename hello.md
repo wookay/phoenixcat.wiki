@@ -12,6 +12,12 @@ $ mix ecto.create
 $ mix phoenix.server
 ```
 
+* config/dev.exs
+```elixir
+config :hello_phoenix, HelloPhoenix.Endpoint,
+  http: [port: 5000],
+...
+```
 * web/templates/page/index.html.eex
 ```
 <form action="<%= page_path(@conn, :create) %>" method="post">
