@@ -70,6 +70,9 @@ iex(1)> Enum.at([1,2,3], 2)
 
 
 ```julia
+import Requests: URI, text, statuscode
+using Base.Test
+
 resp1 = Requests.get(URI("http://localhost:5000/"))
 token = match(r"value=\"(.*)\"", text(resp1))[1]
 @test !isempty(token)
