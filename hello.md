@@ -84,6 +84,7 @@ iex(1)> Enum.at([1,2,3], 2)
 ```
 
 
+* test/runtests.jl : test using Julia
 ```julia
 import Requests: URI, text, statuscode
 using Base.Test
